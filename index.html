@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحسن محمد | Elhassan Mohammed — مهندس كيميائي ومبتكر</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo for Arabic & Inter for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#020617'
+                        },
+                        process: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            600: '#0284C7',
+                            700: '#0369A1'
+                        },
+                        safety: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            600: '#059669',
+                            700: '#047857'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        html[lang="en"] body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+        .engineering-grid {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
+        }
+        /* Print Styles for clean PDF export */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+                box-shadow: none !important;
+            }
+            section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-600 selection:text-white">
+
+    <!-- Toast Notification Box (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden items-center gap-3 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 transition-all duration-300 no-print">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Name -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-sky-700 flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+                        EM
+                    </div>
+                    <div>
+                        <span class="block font-bold text-slate-900 text-base sm:text-lg leading-tight" data-i18n="brandName">م. الحسن محمد</span>
+                        <span class="block text-xs text-sky-700 font-medium" data-i18n="brandSub">الهندسة الكيميائية • التحكم والسلامة</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                    <a href="#about" class="hover:text-sky-600 transition-colors" data-i18n="navAbout">الملخص والتخصصات</a>
+                    <a href="#projects" class="hover:text-emerald-600 transition-colors flex items-center gap-1.5" data-i18n="navProjects">
+                        <i class="fa-solid fa-award text-amber-500"></i> المشاريع والابتكارات
+                    </a>
+                    <a href="#experience" class="hover:text-sky-600 transition-colors" data-i18n="navExperience">الخبرات العملية</a>
+                    <a href="#education" class="hover:text-sky-600 transition-colors" data-i18n="navEducation">المؤهلات</a>
+                    <a href="#certifications" class="hover:text-sky-600 transition-colors" data-i18n="navCerts">الشهادات والدورات</a>
+                    <a href="#skills" class="hover:text-sky-600 transition-colors" data-i18n="navSkills">المهارات</a>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm border border-slate-300 transition flex items-center gap-2 cursor-pointer" title="تبديل اللغة / Switch Language">
+                        <i class="fa-solid fa-globe text-sky-600"></i>
+                        <span id="lang-label">English</span>
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span class="hidden sm:inline" data-i18n="btnPrint">حفظ كـ PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="top" class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white pt-10 pb-16 sm:pt-14 sm:pb-20">
+        <!-- Decorative Engineering Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Profile Photo Column (Interactive Upload + Placeholder) -->
+                <div class="lg:col-span-4 flex flex-col items-center">
+                    <div class="relative group">
+                        <!-- Outer Glowing Ring -->
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full p-1.5 bg-gradient-to-tr from-sky-500 via-emerald-400 to-amber-400 shadow-2xl">
+                            <div class="w-full h-full rounded-full bg-slate-800 overflow-hidden relative flex items-center justify-center border-4 border-slate-900">
+                                <!-- Official Uploaded Profile Photo -->
+                                <img id="profile-image" src="1000800008.jpg" alt="م. الحسن محمد | Elhassan Mohammed" style="object-fit: cover; object-position: center 20%;" class="w-full h-full" onerror="this.classList.add('hidden'); document.getElementById('profile-placeholder').classList.remove('hidden');">
+                                
+                                <!-- Fallback Engineering Avatar Placeholder (Shown only if image fails to load) -->
+                                <div id="profile-placeholder" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-b from-slate-700 to-slate-900 text-slate-300 p-4 text-center">
+                                    <svg class="w-24 h-24 text-sky-400 mb-1" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M32 48C32 31.4315 44.536 18 60 18C75.464 18 88 31.4315 88 48H32Z" fill="#0284C7" fill-opacity="0.35" stroke="#38BDF8" stroke-width="3"/>
+                                        <path d="M25 48H95" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+                                        <path d="M60 18V36" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+                                        <circle cx="60" cy="60" r="14" stroke="#E2E8F0" stroke-width="3"/>
+                                        <path d="M32 102C32 87.6406 44.536 78 60 78C75.464 78 88 87.6406 88 102" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M53 79L60 92L67 79" stroke="#34D399" stroke-width="2.5" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span class="text-[11px] font-medium text-slate-300" data-i18n="photoHint">اضغط لتغيير صورتك الشخصية</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Photo Upload Button -->
+                        <label for="photo-upload" class="no-print absolute bottom-2 right-2 sm:bottom-3 sm:right-3 bg-sky-600 hover:bg-sky-500 text-white px-3.5 py-2 rounded-full shadow-lg cursor-pointer flex items-center gap-2 text-xs font-bold border-2 border-slate-900 transition-transform hover:scale-105" title="تغيير الصورة الشخصية">
+                            <i class="fa-solid fa-camera"></i>
+                            <span data-i18n="uploadPhotoBtn">تغيير الصورة</span>
+                        </label>
+                        <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                    </div>
+
+                    <!-- Restore Default Photo Option (Shown only when user replaces with a temporary custom upload) -->
+                    <button id="remove-photo-btn" onclick="restoreDefaultPhoto()" class="hidden no-print mt-3 text-xs text-slate-400 hover:text-amber-300 underline cursor-pointer" data-i18n="removePhotoBtn">
+                        استعادة صورتي الرسمية الافتراضية
+                    </button>
+
+                    <!-- Location Badge -->
+                    <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-sky-300 text-sm font-medium">
+                        <i class="fa-solid fa-location-dot text-emerald-400"></i>
+                        <span data-i18n="location">الدوحة، دولة قطر | Doha, Qatar</span>
+                    </div>
+                </div>
+
+                <!-- Main Identity & Contact Column -->
+                <div class="lg:col-span-8 text-center lg:text-start">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold tracking-wide" data-i18n="badgeMsc">
+                            ماجستير الهندسة الكيميائية التطبيقية (التحكم في العمليات)
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wide" data-i18n="badgeInventor">
+                            <i class="fa-solid fa-trophy me-1"></i> مخترع ومبتكر حائز على جائزة أسبوع أفريقيا العلمي
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-2" data-i18n="heroName">
+                        الحسن محمد
+                    </h1>
+                    <p class="text-lg sm:text-xl font-semibold text-sky-400 mb-4" data-i18n="heroEnglishSub">
+                        ELHASSAN MOHAMMED
+                    </p>
+
+                    <p class="text-base sm:text-lg text-slate-200 font-medium leading-relaxed mb-6 max-w-3xl mx-auto lg:mx-0" data-i18n="heroTagline">
+                        مهندس تشغيل محطات المياه في المؤسسة العامة القطرية للكهرباء والماء (كهرماء - Kahramaa)، ومهندس كيميائي متخصص في التحكم بالعمليات الصناعية (DCS/SCADA)، تشغيل مطاحن الأسمنت (CCR)، هندسة الصحة والسلامة المهنية وأنظمة مكافحة الحرائق (NEBOSH / NFPA)، وإدارة الجودة والإنتاج (ISO).
+                    </p>
+
+                    <!-- Direct Contact Action Pills -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-6">
+                        <a href="tel:+97470098192" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-sky-50 font-bold text-sm shadow-md transition">
+                            <i class="fa-solid fa-phone text-sky-600"></i>
+                            <span dir="ltr">+974-70098192</span>
+                        </a>
+
+                        <a href="mailto:elhassanmohammed77@email.com" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-semibold text-sm transition">
+                            <i class="fa-solid fa-envelope text-sky-400"></i>
+                            <span>elhassanmohammed77@email.com</span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/elhassan-mohammed" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white font-bold text-sm shadow-md transition">
+                            <i class="fa-brands fa-linkedin text-lg"></i>
+                            <span>LinkedIn</span>
+                        </a>
+
+                        <button onclick="copyProfileLink()" class="no-print inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-semibold text-sm transition cursor-pointer">
+                            <i class="fa-solid fa-share-nodes"></i>
+                            <span data-i18n="copyContactBtn">نسخ بيانات التواصل</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Key Metrics Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-700/80">
+                        <div class="bg-slate-800/60 rounded-xl p-3 border border-slate-700/70">
+                            <div class="text-xl sm:text-2xl font-extrabold text-sky-400">+20%</div>
+                            <div class="text-xs text-slate-300" data-i18n="stat1">رفع كفاءة الإنتاج والعمليات</div>
+                        </div>
+                        <div class="bg-slate-800/60 rounded-xl p-3 border border-slate-700/70">
+                            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">-25%</div>
+                            <div class="text-xs text-slate-300" data-i18n="stat2">خفض شكاوى العملاء والعيوب</div>
+                        </div>
+                        <div class="bg-slate-800/60 rounded-xl p-3 border border-slate-700/70">
+                            <div class="text-xl sm:text-2xl font-extrabold text-amber-400">NEBOSH & ISO</div>
+                            <div class="text-xs text-slate-300" data-i18n="stat3">اعتمادات دولية في السلامة والجودة</div>
+                        </div>
+                        <div class="bg-slate-800/60 rounded-xl p-3 border border-slate-700/70">
+                            <div class="text-xl sm:text-2xl font-extrabold text-purple-400">DCS / SCADA</div>
+                            <div class="text-xs text-slate-300" data-i18n="stat4">التحكم المركزي والمراقبة اللحظية</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 engineering-grid">
+
+        <!-- SECTION 1: UNIFIED EXECUTIVE SUMMARY & 4 SPECIALIZATION PILLARS -->
+        <section id="about" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600" data-i18n="sec1Tag">الملف المهني المتكامل</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec1Title">النبذة التنفيذية ومسارات التخصص الهندسي</h2>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-50 text-sky-800 text-xs font-bold border border-sky-200">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span data-i18n="sec1SubBadge">دمج شامل لـ 5 تخصصات هندسية وصناعية</span>
+                    </div>
+                </div>
+
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-8" data-i18n="execSummaryText">
+                    مهندس تشغيل محطات المياه في المؤسسة العامة القطرية للكهرباء والماء (كهرماء - Kahramaa) بالدوحة، قطر، وحاصل على درجة الماجستير في الهندسة الكيميائية التطبيقية (تخصص عمليات التحكم في العمليات الصناعية) ودرجة البكالوريوس بمرتبة الشرف. أمتلك خبرة عملية وهندسية شاملة تجمع بين تشغيل ومراقبة محطات ضخ المياه وأنظمة التحكم المركزي (DCS/SCADA) في شبكة كهرماء، وتشغيل مطاحن الأسمنت وغرف التحكم (CCR)، وتطبيق معايير السلامة والصحة المهنية وأنظمة مكافحة الحرائق (NEBOSH IGC, IOSH, OSHA, IIRSM, NFPA)، بالإضافة إلى قيادة أنظمة الجودة وسلامة الغذاء والإنتاج (ISO 9001, 14001, 45001, 22000, HACCP) وهندسة معالجة المياه ومياه الصرف الصناعي.
+                </p>
+
+                <!-- Interactive Specialization Domain Switcher -->
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-2 no-print">
+                    <span class="text-xs font-bold text-slate-500" data-i18n="domainFilterHint">اختر مسار التخصص لتمييز المهارات والخبرات المرتبطة به:</span>
+                    <button id="reset-domain-btn" onclick="selectDomain('all')" class="hidden text-xs font-bold text-sky-700 hover:underline cursor-pointer" data-i18n="showAllDomains">عرض جميع التخصصات (الكل)</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Pillar 1 -->
+                    <div onclick="selectDomain('control')" id="pillar-control" class="domain-pillar cursor-pointer rounded-2xl p-5 bg-sky-50/70 border-2 border-sky-200 card-hover">
+                        <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center text-lg mb-4 shadow-sm">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2" data-i18n="pil1Title">التحكم بالعمليات وتشغيل المحطات (CCR & SCADA)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="pil1Desc">
+                            إدارة ومراقبة محطات الضخ في شبكة كهرماء (Kahramaa)، تشغيل مطاحن الأسمنت (Ball Mill & Separator)، ضبط التدفق والضغط، وتحليل الأعطال عبر أنظمة DCS/SCADA.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div onclick="selectDomain('safety')" id="pillar-safety" class="domain-pillar cursor-pointer rounded-2xl p-5 bg-emerald-50/70 border-2 border-emerald-200 card-hover">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg mb-4 shadow-sm">
+                            <i class="fa-solid fa-fire-extinguisher"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2" data-i18n="pil2Title">السلامة المهنية وأنظمة مكافحة الحرائق</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="pil2Desc">
+                            فحص وصيانة واختبار أنظمة الحريق (NFPA & الدفاع المدني القطري)، لوحات الإنذار (FACP)، مضخات الحريق والرشاشات، تصاريح العمل (PTW)، وتقييم المخاطر.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div onclick="selectDomain('quality')" id="pillar-quality" class="domain-pillar cursor-pointer rounded-2xl p-5 bg-indigo-50/70 border-2 border-indigo-200 card-hover">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg mb-4 shadow-sm">
+                            <i class="fa-solid fa-industry"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2" data-i18n="pil3Title">أنظمة الجودة والإنتاج وسلامة الغذاء</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="pil3Desc">
+                            تحسين كفاءة خطوط الإنتاج بنسبة 20%، تقليل الهدر والعيوب بنسبة 15%، وتطبيق أنظمة ISO 9001 و ISO 22000 و HACCP و GMP.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div onclick="selectDomain('water')" id="pillar-water" class="domain-pillar cursor-pointer rounded-2xl p-5 bg-cyan-50/70 border-2 border-cyan-200 card-hover">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-600 text-white flex items-center justify-center text-lg mb-4 shadow-sm">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2" data-i18n="pil4Title">معالجة المياه ومياه الصرف الصناعي</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="pil4Desc">
+                            حسابات اتزان الكتلة والطاقة، تصميم وتشغيل مراحل المعالجة البيولوجية (ASP, MBR, MBBR)، إدارة الحمأة، وقراءة مخططات PFD و P&ID.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PROJECTS & PERSONAL INVENTIONS (HIGHLIGHTED SECTION) -->
+        <section id="projects" class="scroll-mt-24">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600" data-i18n="sec2Tag">الابتكار والبحث الهندسي</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec2Title">المشاريع والابتكارات الهندسية</h2>
+            </div>
+
+            <!-- Flagship Personal Invention Card -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white p-6 sm:p-10 shadow-xl border border-emerald-500/30 mb-8">
+                <div class="absolute top-0 left-0 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex flex-wrap items-center gap-2">
+                            <span class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-trophy"></i>
+                                <span data-i18n="invAwardBadge">ابتكار فائز في مسابقة المخترعين — أسبوع أفريقيا العلمي</span>
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold" data-i18n="invPersonalBadge">
+                                براءة وابتكار شخصي خاص
+                            </span>
+                        </div>
+
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug" data-i18n="invTitle">
+                            اختراع يد آلية ذكية تحاكي عمل اليد الطبيعية وتُطوَّر للتطبيقات الطبية والصناعية
+                        </h3>
+
+                        <p class="text-slate-200 text-base leading-relaxed" data-i18n="invDesc">
+                            ابتكار هندسي وتقني خاص قمت بتصميمه وتطويره شخصياً ليحاكي الحركة الميكانيكية والوظيفية الدقيقة لليد البشرية الطبيعية. يتميز التصميم بقابليته العالية للتطوير والدمج ليصبح يداً آلية وروبوتاً دقيقاً يُستخدم في <strong class="text-emerald-300">المستشفيات والعمليات الجراحية الدقيقة</strong>، بالإضافة إلى تطبيقاته المتقدمة في <strong class="text-sky-300">التصنيع الميكانيكي والتقني والأتمتة الصناعية</strong>.
+                        </p>
+
+                        <!-- Achievement Recognition Box -->
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 text-xl mt-0.5">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-300 text-sm sm:text-base mb-1" data-i18n="invRecognitionTitle">التكريم والمشاركة الرسمية</h4>
+                                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="invRecognitionDesc">
+                                    تمت المشاركة بهذا الاختراع الشخصي في <strong>مسابقة المخترعين</strong> ضمن فعاليات <strong>أسبوع أفريقيا العلمي (African Science Week)</strong> التي أُقيمت في <strong>مول الواحة بالخرطوم</strong> بدعم ورعاية من <strong>منظمة أينشتاين للمخترعين (Next Einstein Forum)</strong>، وحاز الاختراع على الفوز والتكريم.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Application Tags -->
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-semibold text-emerald-300">
+                                <i class="fa-solid fa-hand-sparkles me-1"></i> <span data-i18n="invTag1">محاكاة ميكانيكية لليد الطبيعية</span>
+                            </span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-semibold text-sky-300">
+                                <i class="fa-solid fa-hospital me-1"></i> <span data-i18n="invTag2">روبوتات المستشفيات والعمليات الجراحية</span>
+                            </span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-semibold text-amber-300">
+                                <i class="fa-solid fa-gears me-1"></i> <span data-i18n="invTag3">التصنيع الميكانيكي والتقني</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Robotic Hand Illustration Card -->
+                    <div class="lg:col-span-4 flex justify-center">
+                        <div class="w-full max-w-xs bg-slate-900/80 border border-emerald-500/30 rounded-2xl p-6 text-center shadow-inner">
+                            <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500/20 to-sky-500/20 border border-emerald-400/40 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-robot text-5xl text-emerald-400"></i>
+                            </div>
+                            <div class="text-sm font-bold text-white mb-1" data-i18n="invCardSideTitle">نموذج ابتكار هندسي متكامل</div>
+                            <div class="text-xs text-slate-400 mb-4" data-i18n="invCardSideSub">Next Einstein Forum • أسبوع أفريقيا العلمي</div>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="bg-slate-800/90 p-2.5 rounded-xl border border-slate-700">
+                                    <i class="fa-solid fa-heart-pulse text-rose-400 block text-base mb-1"></i>
+                                    <span class="text-slate-200 font-semibold" data-i18n="invDomain1">القطاع الطبي والجراحي</span>
+                                </div>
+                                <div class="bg-slate-800/90 p-2.5 rounded-xl border border-slate-700">
+                                    <i class="fa-solid fa-microchip text-sky-400 block text-base mb-1"></i>
+                                    <span class="text-slate-200 font-semibold" data-i18n="invDomain2">الأتمتة والتصنيع</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic & Industrial Research Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Master's Research Project -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 card-hover">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold" data-i18n="projMscBadge">بحث درجة الماجستير</span>
+                        <i class="fa-solid fa-flask-vial text-sky-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2" data-i18n="projMscTitle">
+                        عمود الاستخلاص سائل - سائل (Liquid-Liquid Extraction Column “LLEC”)
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="projMscDesc">
+                        دراسة وتطبيق عمليات الفصل الكيميائي والتحكم في متغيرات التشغيل داخل أعمدة الاستخلاص سائل-سائل لتحسين كفاءة انتقال الكتلة واستقرار العمليات الصناعية.
+                    </p>
+                </div>
+
+                <!-- Bachelor's Graduation Project -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 card-hover">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold" data-i18n="projBscBadge">مشروع التخرج (بكالوريوس الشرف)</span>
+                        <i class="fa-solid fa-recycle text-emerald-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2" data-i18n="projBscTitle">
+                        معالجة مياه الصرف الصناعي والمخلفات الصلبة في مصانع السكر
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3" data-i18n="projBscDesc">
+                        تصميم منظومة متكاملة لمعالجة المخلفات السائلة والصلبة الناتجة عن صناعة السكر، وشملت الدراسة: تحليل خصائص المياه العادمة، اختيار مراحل المعالجة المناسبة، تقييم تقنيات إدارة الحمأة، وتقييم الأثر البيئي.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: UNIFIED PROFESSIONAL EXPERIENCE (STRICTLY NO DATES) -->
+        <section id="experience" class="scroll-mt-24">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600" data-i18n="sec3Tag">المسيرة المهنية والعملية</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec3Title">الخبرات العملية والإنجازات الهندسية</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Role 1: KAHRAMAA (Featured First) -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-sky-200 border-s-4 border-s-sky-600 card-hover">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-sky-700 font-extrabold text-base sm:text-lg mb-1">
+                                <i class="fa-solid fa-building"></i>
+                                <span data-i18n="exp1Company">المؤسسة العامة القطرية للكهرباء والماء (كهرماء - Kahramaa) — الدوحة، قطر</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900" data-i18n="exp1Role">مهندس تشغيل محطات المياه (Water Operations Engineer)</h3>
+                        </div>
+                        <span class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold" data-i18n="exp1Tag">
+                            كهرماء (Kahramaa) • محطات الضخ RPS • DCS / SCADA
+                        </span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc list-inside">
+                        <li data-i18n="exp1B1">إدارة العمليات الفنية والمراقبة اللحظية لمحطات الضخ عن بُعد الصغيرة والمتوسطة (RPS) ضمن شبكة مرافق المياه التابعة للمؤسسة العامة القطرية للكهرباء والماء (كهرماء).</li>
+                        <li data-i18n="exp1B2">ضمان الأداء الأمثل للأنظمة من خلال الإشراف على تنظيم التدفق، إدارة الضغوط، وأنظمة التحكم الكهربائي للحفاظ على استمرارية إمدادات المياه.</li>
+                        <li data-i18n="exp1B3">تشخيص ومعالجة أعطال المضخات والانحرافات الميكانيكية بشكل منهجي باستخدام أنظمة المراقبة والتحكم (DCS/SCADA) لضمان سرعة الاستجابة.</li>
+                        <li data-i18n="exp1B4">الالتزام الصارم بمعايير السلامة الدولية (HSE) وإجراءات التشغيل القياسية (SOPs) في جميع محطات الضخ، وتنسيق جداول الصيانة الوقائية لتقليل التوقفات وإطالة عمر المعدات.</li>
+                        <li data-i18n="exp1B5">إعداد تقارير تشغيلية تفصيلية حول أداء المحطات، معدلات التدفق، واستهلاك الطاقة لدعم قرارات الإدارة العليا.</li>
+                    </ul>
+                </div>
+
+                <!-- Role 2: Sudanese Standards and Metrology Authority -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-s-4 border-s-emerald-600 card-hover">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-slate-900" data-i18n="exp2Role">مهندس كيميائي ومهندس صحة وسلامة مهنية (Health, Safety & Chemical Engineer)</h3>
+                            <p class="text-emerald-700 font-bold text-sm sm:text-base mt-0.5">
+                                <i class="fa-solid fa-building-columns me-1.5"></i>
+                                <span data-i18n="exp2Company">الهيئة السودانية للمواصفات والمقاييس (SSMO) — الخرطوم، السودان</span>
+                            </p>
+                        </div>
+                        <span class="self-start sm:self-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold" data-i18n="exp2Tag">
+                            المعايرة الصناعية • ISO 45001
+                        </span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc list-inside">
+                        <li data-i18n="exp2B1">المشاركة في معايرة والتحقق من دقة أجهزة القياس الصناعية وتحسين دقة أدوات القياس بنسبة 8%، ورفع دقة التقارير الفنية بنسبة 15% عبر التحقق المنهجي من البيانات.</li>
+                        <li data-i18n="exp2B2">إجراء عمليات التفتيش وفحص سلامة المعدات والتحقق من كفاءة الأنظمة لضمان الامتثال الكامل لمعايير ISO 45001 ولوائح السلامة الوطنية والدولية.</li>
+                        <li data-i18n="exp2B3">تدريب وتوجيه الفنيين والزملاء على الاستخدام الآمن لأدوات القياس، الوقاية من الحوادث، والاستجابة للطوارئ مما رفع أداء الفريق بنسبة 20%.</li>
+                        <li data-i18n="exp2B4">دعم فرق العمل في تنفيذ برامج تقييم المخاطر وتطوير إجراءات السلامة في بيئة العمل.</li>
+                    </ul>
+                </div>
+
+                <!-- Role 3: El-Obeid Refinery Company -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-s-4 border-s-amber-500 card-hover">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-slate-900" data-i18n="exp3Role">مهندس عمليات تكرير البترول (Petroleum Processing Engineer)</h3>
+                            <p class="text-amber-700 font-bold text-sm sm:text-base mt-0.5">
+                                <i class="fa-solid fa-oil-well me-1.5"></i>
+                                <span data-i18n="exp3Company">شركة مصفاة الأبيض للبترول المحدودة — شمال كردفان، السودان</span>
+                            </p>
+                        </div>
+                        <span class="self-start sm:self-center px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold" data-i18n="exp3Tag">
+                            تكرير النفط • ضبط الجودة
+                        </span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc list-inside">
+                        <li data-i18n="exp3B1">مراقبة متغيرات عمليات التكرير ونتائج الفحوصات المخبرية لضمان مطابقة المنتجات البترولية للمواصفات القياسية، والمساهمة في خفض نسبة الشوائب في المنتج النهائي بنسبة 8%.</li>
+                        <li data-i18n="exp3B2">المساهمة في تطبيق أنظمة الجودة والسلامة (ISO 9001 / ISO 45001) وتصميم سياسات التحكم في المخاطر للعمليات الصناعية.</li>
+                        <li data-i18n="exp3B3">المشاركة مع فرق التشغيل في تشخيص ومعالجة اضطرابات العمليات وتطبيق إجراءات السلامة والصحة المهنية.</li>
+                    </ul>
+                </div>
+
+                <!-- Role 4: Tajuj Soap and Chemicals Factory -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-s-4 border-s-indigo-600 card-hover">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-slate-900" data-i18n="exp4Role">مهندس الإنتاج ومراقبة الجودة (Production & Quality Control Engineer)</h3>
+                            <p class="text-indigo-700 font-bold text-sm sm:text-base mt-0.5">
+                                <i class="fa-solid fa-industry me-1.5"></i>
+                                <span data-i18n="exp4Company">مصنع تاجوج للصابون والكيماويات المحدود — أم درمان، السودان</span>
+                            </p>
+                        </div>
+                        <span class="self-start sm:self-center px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold" data-i18n="exp4Tag">
+                            تحسين الإنتاج • ISO 9001 & 45001
+                        </span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc list-inside">
+                        <li data-i18n="exp4B1">رفع كفاءة ومعدل الإنتاج بنسبة 20% من خلال تحسين العمليات الصناعية وتقليل فترات التوقف غير المخطط لها، وتحسين سلسلة توريد المواد الخام لخفض التكاليف والهدر.</li>
+                        <li data-i18n="exp4B2">تطبيق نظام متكامل لمراقبة الجودة متوافق مع مواصفة ISO 9001 مما أدى إلى تقليل عيوب الإنتاج بنسبة 15% وخفض شكاوى العملاء بنسبة 25%.</li>
+                        <li data-i18n="exp4B3">تطوير نظام جديد لتحليل الحوادث وإدارة المخاطر خفّض الحوادث التشغيلية بنسبة 20%، مع إجراء فحوصات دورية لطفايات الحريق ومعدات الطوارئ وتطبيق ISO 45001.</li>
+                        <li data-i18n="exp4B4">التنسيق المستمر مع فرق الصيانة لمعالجة انحرافات المعدات وإعداد تقارير الأداء الشهرية للإدارة.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ACADEMIC QUALIFICATIONS -->
+        <section id="education" class="scroll-mt-24">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600" data-i18n="sec4Tag">التأهيل العلمي والأكاديمي</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec4Title">المؤهلات الأكاديمية</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Master's Degree -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex items-start gap-4 card-hover">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-xs font-bold mb-2" data-i18n="edu1Badge">درجة الماجستير</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="edu1Title">ماجستير في الهندسة الكيميائية التطبيقية</h3>
+                        <p class="text-sky-700 font-bold text-sm mt-1" data-i18n="edu1Spec">التخصص الدقيق: عمليات التحكم في العمليات الصناعية (Process Control Operations)</p>
+                        <p class="text-slate-600 text-sm mt-2" data-i18n="edu1Uni">جامعة العلوم والتقانة — أم درمان، السودان</p>
+                    </div>
+                </div>
+
+                <!-- Bachelor's Degree -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex items-start gap-4 card-hover">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-800 text-white flex items-center justify-center text-2xl shrink-0 shadow-md">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold mb-2" data-i18n="edu2Badge">بكالوريوس مرتبة الشرف</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="edu2Title">بكالوريوس (الشرف) في الهندسة الكيميائية التطبيقية</h3>
+                        <p class="text-slate-700 font-semibold text-sm mt-1" data-i18n="edu2Spec">كلية الهندسة الكيميائية التطبيقية</p>
+                        <p class="text-slate-600 text-sm mt-2" data-i18n="edu2Uni">جامعة العلوم والتقانة — أم درمان، السودان</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CERTIFICATIONS & TRAINING COURSES (STRICTLY NO DATES) -->
+        <section id="certifications" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600" data-i18n="sec5Tag">الاعتمادات الدولية والتطوير المهني</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec5Title">الشهادات المهنية والدورات التدريبية</h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 no-print">
+                    <button onclick="filterCerts('all')" class="cert-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer transition" data-filter="all" data-i18n="filterAll">الكل (22)</button>
+                    <button onclick="filterCerts('safety')" class="cert-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer transition" data-filter="safety" data-i18n="filterSafety">السلامة ومكافحة الحرائق</button>
+                    <button onclick="filterCerts('iso')" class="cert-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer transition" data-filter="iso" data-i18n="filterIso">الجودة وسلامة الغذاء (ISO)</button>
+                    <button onclick="filterCerts('mgmt')" class="cert-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer transition" data-filter="mgmt" data-i18n="filterMgmt">الإدارة والابتكار</button>
+                </div>
+            </div>
+
+            <!-- Certifications & Courses Grid (Zero Dates Included) -->
+            <div id="certs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated dynamically via JS to support seamless Bilingual switching without dates -->
+            </div>
+        </section>
+
+        <!-- SECTION 6: COMPREHENSIVE TECHNICAL & LEADERSHIP SKILLS + LANGUAGES -->
+        <section id="skills" class="scroll-mt-24">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600" data-i18n="sec6Tag">القدرات الفنية والقيادية</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec6Title">المهارات الهندسية والتقنية واللغات</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Domain 1: Process Control, Cement CCR & Water Treatment -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3 class="font-extrabold text-slate-900 text-base" data-i18n="skCat1">التحكم بالعمليات والمياه والأسمنت</h3>
+                    </div>
+                    <div id="skills-cat-1" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Domain 2: HSE, Fire Fighting & ISO Standards -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-extrabold text-slate-900 text-base" data-i18n="skCat2">السلامة والحرائق وأنظمة الجودة</h3>
+                    </div>
+                    <div id="skills-cat-2" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Domain 3: Soft Skills & Languages -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-base" data-i18n="skCat3">المهارات القيادية والإدارية</h3>
+                        </div>
+                        <div id="skills-cat-3" class="flex flex-wrap gap-2 mb-6"></div>
+                    </div>
+
+                    <!-- Languages Box -->
+                    <div class="pt-4 border-t border-slate-200">
+                        <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-language text-sky-600"></i>
+                            <span data-i18n="langSecTitle">اللغات (Languages)</span>
+                        </h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="font-bold text-slate-900 text-sm" data-i18n="langAr">اللغة العربية</div>
+                                <div class="text-xs text-emerald-700 font-semibold" data-i18n="langArLvl">اللغة الأم (Native)</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="font-bold text-slate-900 text-sm" data-i18n="langEn">اللغة الإنجليزية</div>
+                                <div class="text-xs text-sky-700 font-semibold" data-i18n="langEnLvl">ممتاز وطلاقة في التحدث (Fluent)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-start">
+                <div class="font-extrabold text-white text-lg" data-i18n="footerName">م. الحسن محمد | Elhassan Mohammed</div>
+                <p class="text-xs text-slate-400 mt-1" data-i18n="footerSub">مهندس كيميائي • التحكم في العمليات • السلامة ومكافحة الحرائق • الجودة ومعالجة المياه</p>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="tel:+97470098192" class="hover:text-white transition" dir="ltr">+974-70098192</a>
+                <span>•</span>
+                <a href="mailto:elhassanmohammed77@email.com" class="hover:text-white transition">elhassanmohammed77@email.com</a>
+                <span>•</span>
+                <a href="https://www.linkedin.com/in/elhassan-mohammed" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 font-bold transition">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT: BILINGUAL ENGINE, PHOTO UPLOAD, DYNAMIC RENDERING (ZERO DATES) -->
+    <script>
+        let currentLang = 'ar';
+        let currentCertFilter = 'all';
+
+        // Comprehensive Bilingual Dictionary
+        const translations = {
+            ar: {
+                brandName: "م. الحسن محمد",
+                brandSub: "الهندسة الكيميائية • التحكم والسلامة",
+                navAbout: "الملخص والتخصصات",
+                navProjects: "المشاريع والابتكارات",
+                navExperience: "الخبرات العملية",
+                navEducation: "المؤهلات",
+                navCerts: "الشهادات والدورات",
+                navSkills: "المهارات",
+                btnPrint: "حفظ كـ PDF",
+                photoHint: "اضغط لتغيير صورتك الشخصية",
+                uploadPhotoBtn: "تغيير الصورة",
+                removePhotoBtn: "استعادة صورتي الرسمية الافتراضية",
+                domainFilterHint: "اضغط على أي بطاقة تخصص لتمييز المهارات والشهادات المرتبطة به:",
+                showAllDomains: "عرض جميع التخصصات (الكل)",
+                location: "الدوحة، دولة قطر | Doha, Qatar",
+                badgeMsc: "ماجستير الهندسة الكيميائية التطبيقية (التحكم في العمليات)",
+                badgeInventor: "مخترع ومبتكر حائز على جائزة أسبوع أفريقيا العلمي",
+                heroName: "الحسن محمد",
+                heroEnglishSub: "ELHASSAN MOHAMMED",
+                heroTagline: "مهندس تشغيل محطات المياه في المؤسسة العامة القطرية للكهرباء والماء (كهرماء - Kahramaa)، ومهندس كيميائي متخصص في التحكم بالعمليات الصناعية (DCS/SCADA)، تشغيل مطاحن الأسمنت (CCR)، هندسة الصحة والسلامة المهنية وأنظمة مكافحة الحرائق (NEBOSH / NFPA)، وإدارة الجودة والإنتاج (ISO).",
+                copyContactBtn: "نسخ بيانات التواصل",
+                stat1: "رفع كفاءة الإنتاج والعمليات",
+                stat2: "خفض شكاوى العملاء والعيوب",
+                stat3: "اعتمادات دولية في السلامة والجودة",
+                stat4: "التحكم المركزي والمراقبة اللحظية",
+                sec1Tag: "الملف المهني المتكامل",
+                sec1Title: "النبذة التنفيذية ومسارات التخصص الهندسي",
+                sec1SubBadge: "دمج شامل لـ 5 تخصصات هندسية وصناعية",
+                execSummaryText: "مهندس تشغيل محطات المياه في المؤسسة العامة القطرية للكهرباء والماء (كهرماء - Kahramaa) بالدوحة، قطر، وحاصل على درجة الماجستير في الهندسة الكيميائية التطبيقية (تخصص عمليات التحكم في العمليات الصناعية) ودرجة البكالوريوس بمرتبة الشرف. أمتلك خبرة عملية وهندسية شاملة تجمع بين تشغيل ومراقبة محطات ضخ المياه وأنظمة التحكم المركزي (DCS/SCADA) في شبكة كهرماء، وتشغيل مطاحن الأسمنت وغرف التحكم (CCR)، وتطبيق معايير السلامة والصحة المهنية وأنظمة مكافحة الحرائق (NEBOSH IGC, IOSH, OSHA, IIRSM, NFPA)، بالإضافة إلى قيادة أنظمة الجودة وسلامة الغذاء والإنتاج (ISO 9001, 14001, 45001, 22000, HACCP) وهندسة معالجة المياه ومياه الصرف الصناعي.",
+                pil1Title: "التحكم بالعمليات وتشغيل المحطات (CCR & SCADA)",
+                pil1Desc: "إدارة ومراقبة محطات الضخ في شبكة كهرماء (Kahramaa)، تشغيل مطاحن الأسمنت (Ball Mill & Separator)، ضبط التدفق والضغط، وتحليل الأعطال عبر أنظمة DCS/SCADA.",
+                pil2Title: "السلامة المهنية وأنظمة مكافحة الحرائق",
+                pil2Desc: "فحص وصيانة واختبار أنظمة الحريق (NFPA & الدفاع المدني القطري)، لوحات الإنذار (FACP)، مضخات الحريق والرشاشات، تصاريح العمل (PTW)، وتقييم المخاطر.",
+                pil3Title: "أنظمة الجودة والإنتاج وسلامة الغذاء",
+                pil3Desc: "تحسين كفاءة خطوط الإنتاج بنسبة 20%، تقليل الهدر والعيوب بنسبة 15%، وتطبيق أنظمة ISO 9001 و ISO 22000 و HACCP و GMP.",
+                pil4Title: "معالجة المياه ومياه الصرف الصناعي",
+                pil4Desc: "حسابات اتزان الكتلة والطاقة، تصميم وتشغيل مراحل المعالجة البيولوجية (ASP, MBR, MBBR)، إدارة الحمأة، وقراءة مخططات PFD و P&ID.",
+                sec2Tag: "الابتكار والبحث الهندسي",
+                sec2Title: "المشاريع والابتكارات الهندسية",
+                invAwardBadge: "ابتكار فائز في مسابقة المخترعين — أسبوع أفريقيا العلمي",
+                invPersonalBadge: "ابتكار شخصي خاص",
+                invTitle: "اختراع يد آلية ذكية تعمل عمل اليد الطبيعية وتُطوَّر للتطبيقات الطبية والصناعية",
+                invDesc: "ابتكار هندسي وتقني خاص بي شخصياً يحاكي الحركة الميكانيكية والوظيفية الدقيقة لليد البشرية الطبيعية. يتميز التصميم بقابليته العالية للتطوير ليصبح يداً آلية وروبوتاً دقيقاً يُستخدم في المستشفيات والعمليات الجراحية، بالإضافة إلى توظيفه في التصنيع الميكانيكي والتقني والأتمتة الصناعية.",
+                invRecognitionTitle: "الفوز والمشاركة في مسابقة المخترعين",
+                invRecognitionDesc: "شاركت بهذا الاختراع الشخصي في مسابقة المخترعين ضمن فعاليات أسبوع أفريقيا العلمي (African Science Week) في مول الواحة بالخرطوم، والتي أُقيمت بدعم ورعاية من منظمة أينشتاين للمخترعين (Next Einstein Forum)، وفاز الاختراع في المسابقة.",
+                invTag1: "محاكاة عمل اليد الطبيعية",
+                invTag2: "روبوتات المستشفيات والعمليات الجراحية",
+                invTag3: "التصنيع الميكانيكي والتقني",
+                invCardSideTitle: "ابتكار هندسي متعدد التطبيقات",
+                invCardSideSub: "Next Einstein Forum • مول الواحة الخرطوم",
+                invDomain1: "الطب والجراحة",
+                invDomain2: "التصنيع الميكانيكي",
+                projMscBadge: "بحث درجة الماجستير",
+                projMscTitle: "عمود الاستخلاص سائل - سائل (Liquid-Liquid Extraction Column “LLEC”)",
+                projMscDesc: "دراسة وتطبيق عمليات الفصل الكيميائي والتحكم في متغيرات التشغيل داخل أعمدة الاستخلاص سائل-سائل لتحسين كفاءة انتقال الكتلة واستقرار العمليات الصناعية.",
+                projBscBadge: "مشروع التخرج (بكالوريوس الشرف)",
+                projBscTitle: "معالجة مياه الصرف الصناعي والمخلفات الصلبة في مصانع السكر",
+                projBscDesc: "تصميم منظومة متكاملة لمعالجة المخلفات السائلة والصلبة الناتجة عن صناعة السكر، وشملت: تحليل خصائص المياه العادمة، اختيار مراحل المعالجة، تقييم تقنيات إدارة الحمأة، وتقييم الأثر البيئي.",
+                sec3Tag: "المسيرة المهنية والعملية",
+                sec3Title: "الخبرات العملية والإنجازات الهندسية",
+                exp1Company: "المؤسسة العامة القطرية للكهرباء والماء (كهرماء - Kahramaa) — الدوحة، قطر",
+                exp1Role: "مهندس تشغيل محطات المياه (Water Operations Engineer)",
+                exp1Tag: "كهرماء (Kahramaa) • محطات الضخ RPS • DCS / SCADA",
+                exp1B1: "إدارة العمليات الفنية والمراقبة اللحظية لمحطات الضخ عن بُعد الصغيرة والمتوسطة (RPS) ضمن شبكة مرافق المياه التابعة للمؤسسة العامة القطرية للكهرباء والماء (كهرماء).",
+                exp1B2: "ضمان الأداء الأمثل للأنظمة من خلال الإشراف على تنظيم التدفق، إدارة الضغوط، وأنظمة التحكم الكهربائي للحفاظ على استمرارية إمدادات المياه.",
+                exp1B3: "تشخيص ومعالجة أعطال المضخات والانحرافات الميكانيكية بشكل منهجي باستخدام أنظمة المراقبة والتحكم (DCS/SCADA) لضمان سرعة الاستجابة.",
+                exp1B4: "الالتزام الصارم بمعايير السلامة الدولية (HSE) وإجراءات التشغيل القياسية (SOPs) في جميع محطات الضخ، وتنسيق جداول الصيانة الوقائية لتقليل التوقفات وإطالة عمر المعدات.",
+                exp1B5: "إعداد تقارير تشغيلية تفصيلية حول أداء المحطات، معدلات التدفق، واستهلاك الطاقة لدعم قرارات الإدارة العليا.",
+                exp2Role: "مهندس كيميائي ومهندس صحة وسلامة مهنية (Health, Safety & Chemical Engineer)",
+                exp2Company: "الهيئة السودانية للمواصفات والمقاييس (SSMO) — الخرطوم، السودان",
+                exp2Tag: "المعايرة الصناعية • ISO 45001",
+                exp2B1: "المشاركة في معايرة والتحقق من دقة أجهزة القياس الصناعية وتحسين دقة أدوات القياس بنسبة 8%، ورفع دقة التقارير الفنية بنسبة 15% عبر التحقق المنهجي من البيانات.",
+                exp2B2: "إجراء عمليات التفتيش وفحص سلامة المعدات والتحقق من كفاءة الأنظمة لضمان الامتثال الكامل لمعايير ISO 45001 ولوائح السلامة الوطنية والدولية.",
+                exp2B3: "تدريب وتوجيه الفنيين والزملاء على الاستخدام الآمن لأدوات القياس، الوقاية من الحوادث، والاستجابة للطوارئ مما رفع أداء الفريق بنسبة 20%.",
+                exp2B4: "دعم فرق العمل في تنفيذ برامج تقييم المخاطر وتطوير إجراءات السلامة في بيئة العمل.",
+                exp3Role: "مهندس عمليات تكرير البترول (Petroleum Processing Engineer)",
+                exp3Company: "شركة مصفاة الأبيض للبترول المحدودة — شمال كردفان، السودان",
+                exp3Tag: "تكرير النفط • ضبط الجودة",
+                exp3B1: "مراقبة متغيرات عمليات التكرير ونتائج الفحوصات المخبرية لضمان مطابقة المنتجات البترولية للمواصفات القياسية، والمساهمة في خفض نسبة الشوائب في المنتج النهائي بنسبة 8%.",
+                exp3B2: "المساهمة في تطبيق أنظمة الجودة والسلامة (ISO 9001 / ISO 45001) وتصميم سياسات التحكم في المخاطر للعمليات الصناعية.",
+                exp3B3: "المشاركة مع فرق التشغيل في تشخيص ومعالجة اضطرابات العمليات وتطبيق إجراءات السلامة والصحة المهنية.",
+                exp4Role: "مهندس الإنتاج ومراقبة الجودة (Production & Quality Control Engineer)",
+                exp4Company: "مصنع تاجوج للصابون والكيماويات المحدود — أم درمان، السودان",
+                exp4Tag: "تحسين الإنتاج • ISO 9001 & 45001",
+                exp4B1: "رفع كفاءة ومعدل الإنتاج بنسبة 20% من خلال تحسين العمليات الصناعية وتقليل فترات التوقف غير المخطط لها، وتحسين سلسلة توريد المواد الخام لخفض التكاليف والهدر.",
+                exp4B2: "تطبيق نظام متكامل لمراقبة الجودة متوافق مع مواصفة ISO 9001 مما أدى إلى تقليل عيوب الإنتاج بنسبة 15% وخفض شكاوى العملاء بنسبة 25%.",
+                exp4B3: "تطوير نظام جديد لتحليل الحوادث وإدارة المخاطر خفّض الحوادث التشغيلية بنسبة 20%، مع إجراء فحوصات دورية لطفايات الحريق ومعدات الطوارئ وتطبيق ISO 45001.",
+                exp4B4: "التنسيق المستمر مع فرق الصيانة لمعالجة انحرافات المعدات وإعداد تقارير الأداء الشهرية للإدارة.",
+                sec4Tag: "التأهيل العلمي والأكاديمي",
+                sec4Title: "المؤهلات الأكاديمية",
+                edu1Badge: "درجة الماجستير",
+                edu1Title: "ماجستير في الهندسة الكيميائية التطبيقية",
+                edu1Spec: "التخصص الدقيق: عمليات التحكم في العمليات الصناعية (Process Control Operations)",
+                edu1Uni: "جامعة العلوم والتقانة — أم درمان، السودان",
+                edu2Badge: "بكالوريوس مرتبة الشرف",
+                edu2Title: "بكالوريوس (الشرف) في الهندسة الكيميائية التطبيقية",
+                edu2Spec: "كلية الهندسة الكيميائية التطبيقية",
+                edu2Uni: "جامعة العلوم والتقانة — أم درمان، السودان",
+                sec5Tag: "الاعتمادات الدولية والتطوير المهني",
+                sec5Title: "الشهادات المهنية والدورات التدريبية",
+                filterAll: "الكل (22)",
+                filterSafety: "السلامة ومكافحة الحرائق",
+                filterIso: "الجودة وسلامة الغذاء (ISO)",
+                filterMgmt: "الإدارة والابتكار",
+                sec6Tag: "القدرات الفنية والقيادية",
+                sec6Title: "المهارات الهندسية والتقنية واللغات",
+                skCat1: "التحكم بالعمليات والمياه والأسمنت",
+                skCat2: "السلامة والحرائق وأنظمة الجودة",
+                skCat3: "المهارات القيادية والإدارية",
+                langSecTitle: "اللغات (Languages)",
+                langAr: "اللغة العربية",
+                langArLvl: "اللغة الأم (Native)",
+                langEn: "اللغة الإنجليزية",
+                langEnLvl: "ممتاز وطلاقة في التحدث (Fluent)",
+                footerName: "م. الحسن محمد | Elhassan Mohammed",
+                footerSub: "مهندس كيميائي • التحكم في العمليات • السلامة ومكافحة الحرائق • الجودة ومعالجة المياه"
+            },
+            en: {
+                brandName: "Eng. Elhassan Mohammed",
+                brandSub: "Chemical Engineering • Process Control & HSE",
+                navAbout: "Summary & Domains",
+                navProjects: "Projects & Innovations",
+                navExperience: "Experience",
+                navEducation: "Education",
+                navCerts: "Certifications & Courses",
+                navSkills: "Skills",
+                btnPrint: "Save as PDF",
+                photoHint: "Click to change your photo",
+                uploadPhotoBtn: "Change Photo",
+                removePhotoBtn: "Restore official default photo",
+                domainFilterHint: "Click any specialty card to highlight matching skills & credentials:",
+                showAllDomains: "Show All Specialties",
+                location: "Doha, Qatar | الدوحة، دولة قطر",
+                badgeMsc: "M.Sc. Applied Chemical Engineering (Process Control Operations)",
+                badgeInventor: "Award-Winning Inventor — African Science Week",
+                heroName: "ELHASSAN MOHAMMED",
+                heroEnglishSub: "م. الحسن محمد — Chemical Engineer (ChemE)",
+                heroTagline: "Water Operations Engineer at Qatar General Electricity & Water Corporation (KAHRAMAA) & Control-oriented Chemical Engineer specializing in Industrial Process Control (DCS/SCADA), Cement Grinding CCR Operations, Occupational Health & Safety / Fire Protection Systems (NEBOSH / NFPA), and ISO Quality & Production Systems.",
+                copyContactBtn: "Copy Contact Info",
+                stat1: "Production & Process Efficiency Gain",
+                stat2: "Reduction in Customer Complaints",
+                stat3: "Global Safety & Quality Credentials",
+                stat4: "Central Control & Real-Time Monitoring",
+                sec1Tag: "Unified Executive Profile",
+                sec1Title: "Executive Summary & Engineering Specialization Pillars",
+                sec1SubBadge: "Unified Synthesis of 5 Engineering Disciplines",
+                execSummaryText: "Water Operations Engineer at Qatar General Electricity & Water Corporation (KAHRAMAA) in Doha, Qatar, holding a Master’s degree in Applied Chemical Engineering (Process Control Operations) and a B.Sc. (Honors) degree. Possessing comprehensive industrial and operational expertise spanning real-time monitoring of water pumping stations (Kahramaa RPS) and Cement Mill Central Control Room (CCR) operations via DCS/SCADA, Fire Fighting Systems ITM & HSE engineering (NEBOSH IGC, IOSH, OSHA, IIRSM, NFPA), Production & Food Safety Quality Management Systems (ISO 9001, 14001, 45001, 22000, HACCP), and Water/Wastewater Treatment Engineering.",
+                pil1Title: "Process Control & Plant Operations (CCR & SCADA)",
+                pil1Desc: "Real-time management of Kahramaa Remote Pumping Stations (RPS), Cement Ball Mill & Separator control, flow/pressure regulation, and DCS/SCADA troubleshooting.",
+                pil2Title: "HSE & Fire Protection Systems (NFPA)",
+                pil2Desc: "Inspection, Testing & Maintenance (ITM) of Fire Alarm Panels (FACP), Fire Pumps, Sprinklers, PTW systems, Risk Assessment, and Qatar Civil Defense / NFPA compliance.",
+                pil3Title: "Production, Quality & Food Safety Systems",
+                pil3Desc: "Boosting production efficiency by 20%, reducing defects by 15% and complaints by 25%, and implementing ISO 9001, ISO 22000, HACCP, and GMP standards.",
+                pil4Title: "Water & Wastewater Treatment Engineering",
+                pil4Desc: "Mass & energy balance calculations, biological treatment design & operations (ASP, MBR, MBBR), sludge handling, and PFD / P&ID engineering interpretation.",
+                sec2Tag: "Innovation & Engineering Research",
+                sec2Title: "Projects & Personal Inventions",
+                invAwardBadge: "Award-Winning Invention — African Science Week Inventors Competition",
+                invPersonalBadge: "Personal Proprietary Invention",
+                invTitle: "Smart Robotic Hand Mimicking Natural Human Hand Biomechanics for Medical & Industrial Applications",
+                invDesc: "A personal engineering invention independently designed and built to replicate the natural movement and dexterity of the human hand. Engineered for high scalability into precision robotic hands for hospitals and surgical operations, as well as advanced mechanical and technical manufacturing automation.",
+                invRecognitionTitle: "Competition Recognition & Official Sponsorship",
+                invRecognitionDesc: "Personally competed with this invention at the Inventors Competition during African Science Week held at Al-Waha Mall, Khartoum, supported by the Next Einstein Forum (NEBOSH/NEF), winning official recognition in the competition.",
+                invTag1: "Natural Hand Biomechanics",
+                invTag2: "Hospital & Surgical Robotics",
+                invTag3: "Mechanical & Technical Manufacturing",
+                invCardSideTitle: "Multi-Domain Robotic Innovation",
+                invCardSideSub: "Next Einstein Forum • Al-Waha Mall Khartoum",
+                invDomain1: "Hospitals & Surgery",
+                invDomain2: "Industrial Automation",
+                projMscBadge: "Master's Research Project",
+                projMscTitle: "Liquid-Liquid Extraction Column (“LLEC”)",
+                projMscDesc: "Applied chemical separation and process control research focused on optimizing mass transfer efficiency, phase stability, and operational parameters inside Liquid-Liquid Extraction Columns.",
+                projBscBadge: "Bachelor's (Honors) Graduation Project",
+                projBscTitle: "Treatment of Wastewater and Solid Waste in Sugar Factories",
+                projBscDesc: "Comprehensive environmental process engineering design covering wastewater characterization, selection of treatment stages, evaluation of sludge management techniques, and environmental impact assessment.",
+                sec3Tag: "Career Track Record",
+                sec3Title: "Professional Experience & Engineering Achievements",
+                exp1Company: "Qatar General Electricity & Water Corporation (KAHRAMAA) — Doha, Qatar",
+                exp1Role: "Water Operations Engineer",
+                exp1Tag: "KAHRAMAA • Remote Pumping Stations • DCS / SCADA",
+                exp1B1: "Managed technical operations and real-time monitoring of Small and Medium Remote Pumping Stations (RPS) within the KAHRAMAA water utility network.",
+                exp1B2: "Ensured optimal system performance by overseeing flow regulation, pressure management, and electrical control systems to maintain consistent water supply.",
+                exp1B3: "Conducted systematic troubleshooting of pump performance irregularities and mechanical deviations utilizing DCS/SCADA monitoring.",
+                exp1B4: "Maintained rigorous adherence to international HSE protocols and internal SOPs, coordinating preventive maintenance schedules to minimize downtime and extend asset lifespan.",
+                exp1B5: "Generated detailed operational reports on station performance, flow rates, and energy consumption for management review.",
+                exp2Role: "Health, Safety & Chemical Engineer",
+                exp2Company: "Sudanese Standards and Metrology Authority (SSMO) — Khartoum, Sudan",
+                exp2Tag: "Industrial Calibration • ISO 45001",
+                exp2B1: "Assisted in calibration and verification of industrial measurement instruments, improving tool accuracy by 8% and reducing reporting errors by 15% through systematic data validation.",
+                exp2B2: "Conducted safety inspections, equipment checks, and system functionality verifications ensuring full compliance with ISO 45001 and national/international safety regulations.",
+                exp2B3: "Trained and mentored technicians and colleagues on safe handling of measurement equipment, incident prevention, and emergency response, boosting team performance by 20%.",
+                exp2B4: "Supported teams in implementing risk assessment programs and developing workplace safety procedures.",
+                exp3Role: "Petroleum Processing Engineer",
+                exp3Company: "El-Obeid Refinery Company (LTD) — North Kordofan, Sudan",
+                exp3Tag: "Petroleum Refining • Quality Control",
+                exp3B1: "Monitored refining process parameters and laboratory quality results to ensure product specifications, helping reduce final product impurity levels by 8%.",
+                exp3B2: "Assisted in implementing ISO 9001 and ISO 45001 compliance procedures and designing risk control policies for industrial refining processes.",
+                exp3B3: "Collaborated with operations teams in troubleshooting process irregularities and enforcing occupational health and safety protocols.",
+                exp4Role: "Production & Quality Control Engineer",
+                exp4Company: "Tajuj Soap and Chemicals Factory Co., Ltd — Omdurman, Sudan",
+                exp4Tag: "Process Optimization • ISO 9001 & 45001",
+                exp4B1: "Increased production rate and operational efficiency by 20% through process optimization, downtime reduction, and raw material supply chain cost control.",
+                exp4B2: "Implemented an ISO 9001-aligned quality control system that reduced production defects by 15% and decreased customer complaints by 25%.",
+                exp4B3: "Developed an incident analysis and risk management system reducing operational incidents by 20%, while conducting safety inspections on fire extinguishers and emergency equipment.",
+                exp4B4: "Coordinated with maintenance teams to resolve equipment deviations and produced monthly performance analytics for management.",
+                sec4Tag: "Academic Background",
+                sec4Title: "Academic Qualifications",
+                edu1Badge: "Master's Degree",
+                edu1Title: "Master’s Degree in Applied Chemical Engineering",
+                edu1Spec: "Specialization: Process Control Operations",
+                edu1Uni: "University of Science and Technology — Omdurman, Sudan",
+                edu2Badge: "Bachelor's (Honors) Degree",
+                edu2Title: "Bachelor’s (Honors) Degree in Applied Chemical Engineering",
+                edu2Spec: "College of Applied Chemical Engineering",
+                edu2Uni: "University of Science and Technology — Omdurman, Sudan",
+                sec5Tag: "Global Credentials & Professional Development",
+                sec5Title: "Certifications & Training Courses",
+                filterAll: "All (22)",
+                filterSafety: "HSE & Fire Protection",
+                filterIso: "ISO, Quality & Food Safety",
+                filterMgmt: "Management & Innovation",
+                sec6Tag: "Technical & Leadership Capabilities",
+                sec6Title: "Engineering Skills & Languages",
+                skCat1: "Process Control, Cement CCR & Water",
+                skCat2: "HSE, Fire Systems & ISO Quality",
+                skCat3: "Leadership & Management",
+                langSecTitle: "Languages",
+                langAr: "Arabic",
+                langArLvl: "Native",
+                langEn: "English",
+                langEnLvl: "Fluent (Spoken, Written & Read)",
+                footerName: "Elhassan Mohammed | م. الحسن محمد",
+                footerSub: "Chemical Engineer • Process Control • HSE & Fire Protection • Quality & Water Treatment"
+            }
+        };
+
+        // Certifications & Training Courses Data (STRICTLY NO DATES)
+        const certificationsData = [
+            { cat: 'safety', titleAr: 'شهادة نيبوش الدولية العامة في السلامة والصحة المهنية (NEBOSH IGC)', titleEn: 'NEBOSH International General Certificate (IGC)', orgAr: 'NEBOSH — المملكة المتحدة', orgEn: 'NEBOSH — UK', icon: 'fa-shield-halved', color: 'emerald' },
+            { cat: 'safety', titleAr: 'شهادة الأيوش في الإدارة بأمان (IOSH)', titleEn: 'Institution of Occupational Safety & Health (IOSH)', orgAr: 'IOSH — المملكة المتحدة', orgEn: 'IOSH — UK', icon: 'fa-hard-hat', color: 'emerald' },
+            { cat: 'safety', titleAr: 'معايير السلامة والصحة المهنية (OSHA)', titleEn: 'Occupational Safety & Health Administration (OSHA)', orgAr: 'مركز محور الابتكار للتدريب', orgEn: 'Mihwar Alibtkar Training Center', icon: 'fa-helmet-safety', color: 'emerald' },
+            { cat: 'safety', titleAr: 'الدبلوم المهني في الصحة والسلامة المهنية', titleEn: 'Professional Diploma in Occupational Health and Safety', orgAr: 'مركز FAL للتدريب — كيغالي، رواندا', orgEn: 'FAL Training Center — Kigali, Rwanda', icon: 'fa-award', color: 'emerald' },
+            { cat: 'safety', titleAr: 'مكافحة الحرائق (Fire Fighting)', titleEn: 'Fire Fighting Certification', orgAr: 'المعهد الدولي لإدارة المخاطر والسلامة (IIRSM) — المملكة المتحدة', orgEn: 'International Institute of Risk & Safety Management (IIRSM) — UK', icon: 'fa-fire-extinguisher', color: 'rose' },
+            { cat: 'safety', titleAr: 'نظام تصاريح العمل (Permits to Work - PTW)', titleEn: 'Permits to Work System (PTW)', orgAr: 'المعهد الدولي لإدارة المخاطر والسلامة (IIRSM) — المملكة المتحدة', orgEn: 'IIRSM — UK', icon: 'fa-clipboard-check', color: 'emerald' },
+            { cat: 'safety', titleAr: 'التحقيق في الحوادث الصناعية (Incidents Investigation)', titleEn: 'Incidents Investigation', orgAr: 'المعهد الدولي لإدارة المخاطر والسلامة (IIRSM) — المملكة المتحدة', orgEn: 'IIRSM — UK', icon: 'fa-magnifying-glass-chart', color: 'emerald' },
+            { cat: 'safety', titleAr: 'السلامة الإنشائية (Construction Safety)', titleEn: 'Construction Safety', orgAr: 'المعهد الدولي لإدارة المخاطر والسلامة (IIRSM) — المملكة المتحدة', orgEn: 'IIRSM — UK', icon: 'fa-trowel-bricks', color: 'emerald' },
+            { cat: 'safety', titleAr: 'مستجيب معتمد للإسعافات الأولية (First Aid)', titleEn: 'First Aid Certified Responder', orgAr: 'منصة إدراك — الأردن', orgEn: 'Edraak — Jordan', icon: 'fa-kit-medical', color: 'rose' },
+            { cat: 'safety', titleAr: 'خطة الوقاية من الحرائق (Fire Prevention Plan - FPP)', titleEn: 'Fire Prevention Plan (FPP)', orgAr: 'مركز KAM للتدريب والتطوير', orgEn: 'KAM Center for Training & Development', icon: 'fa-fire', color: 'rose' },
+            { cat: 'safety', titleAr: 'تحليل مخاطر الوظائف (Job Hazard Analysis - JHA)', titleEn: 'Job Hazard Analysis (JHA)', orgAr: 'مركز KAM للتدريب والتطوير', orgEn: 'KAM Center for Training & Development', icon: 'fa-triangle-exclamation', color: 'emerald' },
+            { cat: 'safety', titleAr: 'السلامة والصحة المهنية في قطاع النفط والغاز', titleEn: 'Occupational Safety & Health in Oil and Gas', orgAr: 'مركز مستر سيفتي للتدريب', orgEn: 'Mr. Safety Training Center', icon: 'fa-oil-can', color: 'emerald' },
+            { cat: 'safety', titleAr: 'ندوة نيبوش ومنظمة العمل الدولية: أثر التغير المناخي والإجهاد الحراري', titleEn: 'NEBOSH & ILO Webinar: Impact of Climate Change & Heat Stress on OHS', orgAr: 'منظمة العمل الدولية (ILO) و NEBOSH', orgEn: 'International Labour Organization (ILO) & NEBOSH', icon: 'fa-temperature-high', color: 'emerald' },
+            { cat: 'iso', titleAr: 'ماجستير مصغر في سلامة وجودة الغذاء', titleEn: 'Mini Master’s in Food Safety & Quality', orgAr: 'أكاديمية لندن للتدريب والتعليم', orgEn: 'London Academy for Training & Education', icon: 'fa-certificate', color: 'sky' },
+            { cat: 'iso', titleAr: 'نظام إدارة الجودة (ISO 9001:2015)', titleEn: 'Quality Management System (ISO 9001:2015)', orgAr: 'مركز مستر سيفتي للتدريب', orgEn: 'Mr. Safety Training Center', icon: 'fa-check-double', color: 'sky' },
+            { cat: 'iso', titleAr: 'نظام الإدارة البيئية (ISO 14001:2018)', titleEn: 'Environmental Management System (ISO 14001:2018)', orgAr: 'مركز مستر سيفتي للتدريب', orgEn: 'Mr. Safety Training Center', icon: 'fa-leaf', color: 'sky' },
+            { cat: 'iso', titleAr: 'نظام إدارة السلامة والصحة المهنية (ISO 45001:2018)', titleEn: 'Occupational HS Management System (ISO 45001:2018)', orgAr: 'مركز مستر سيفتي للتدريب', orgEn: 'Mr. Safety Training Center', icon: 'fa-shield', color: 'sky' },
+            { cat: 'iso', titleAr: 'نظام إدارة سلامة الغذاء (ISO 22000:2018)', titleEn: 'Food Safety Management System (ISO 22000:2018)', orgAr: 'مركز 7 فيجن للتدريب والتطوير', orgEn: '7 Vision for Training & Development', icon: 'fa-utensils', color: 'sky' },
+            { cat: 'iso', titleAr: 'تحليل المخاطر ونقاط التحكم الحرجة (HACCP)', titleEn: 'Hazard Analysis and Critical Control Point (HACCP)', orgAr: 'مركز 7 فيجن للتدريب والتطوير', orgEn: '7 Vision for Training & Development', icon: 'fa-microscope', color: 'sky' },
+            { cat: 'iso', titleAr: 'ممارسات التصنيع الجيدة (GMP) وضبط جودة الغذاء', titleEn: 'Good Manufacturing Practices (GMP) & Food QA/QC', orgAr: 'مركز 7 فيجن للتدريب والتطوير', orgEn: '7 Vision for Training & Development', icon: 'fa-industry', color: 'sky' },
+            { cat: 'mgmt', titleAr: 'إدارة المشاريع الاحترافية (PMP)', titleEn: 'Professional Project Management (PMP)', orgAr: 'مركز مستر سيفتي للتدريب', orgEn: 'Mr. Safety Training Center', icon: 'fa-diagram-project', color: 'amber' },
+            { cat: 'mgmt', titleAr: 'المشاركة والفوز في أسبوع أفريقيا العلمي — الابتكار والاختراع', titleEn: 'African Science Week — Innovation & Inventors Competition', orgAr: 'منظمة أينشتاين للمخترعين (Next Einstein Forum)', orgEn: 'Next Einstein Forum', icon: 'fa-trophy', color: 'amber' }
+        ];
+
+        // Categorized Skills Data
+        const skillsData = {
+            cat1: {
+                ar: [
+                    "تشغيل أنظمة DCS / SCADA", "التحكم في مطاحن الأسمنت (CCR)", "تشغيل طواحين الكرات (Ball Mill)",
+                    "كفاءة الفواصل ونعومة بلين (Blaine)", "نسب الكلنكر والإضافات", "مراقبة استهلاك الطاقة (kWh/t)",
+                    "اتزان الكتلة والطاقة", "المعالجة البيولوجية (ASP / MBR / MBBR)", "إدارة ومعالجة الحمأة",
+                    "قراءة مخططات PFD و P&ID", "تحليل الهيدروليكا وفواقد الضغط", "تشخيص الأعطال وتحليل السبب الجذري (RCA)"
+                ],
+                en: [
+                    "DCS / SCADA Operation", "Cement Grinding Process Control (CCR)", "Ball Mill Operation",
+                    "Separator Efficiency & Blaine Control", "Clinker & Additives Ratio", "Specific Power Monitoring (kWh/t)",
+                    "Mass & Energy Balance", "Wastewater Treatment (ASP / MBR / MBBR)", "Sludge Handling & Treatment",
+                    "PFD & P&ID Interpretation", "Hydraulic Profile & Head Loss", "Root Cause Analysis (RCA)"
+                ]
+            },
+            cat2: {
+                ar: [
+                    "معايير NFPA والدفاع المدني القطري", "لوحات إنذار الحريق (FACP)", "اختبار مضخات الحريق (Jockey/Main)",
+                    "فحص شبكات الرشاشات والمرشات", "صيانة أجهزة التنفس (SCBA)", "أنظمة تصاريح العمل (PTW)",
+                    "تقييم المخاطر والتدقيق (Auditing)", "تطبيق ISO 9001 و ISO 14001", "تطبيق ISO 45001 و ISO 22000",
+                    "نظام HACCP و GMP", "إدارة سلسلة التوريد و FIFO", "إعداد التقارير الفنية والتحليلية"
+                ],
+                en: [
+                    "NFPA & Qatar Civil Defense Standards", "Fire Alarm Control Panels (FACP)", "Fire Pump Testing (Jockey/Main)",
+                    "Sprinkler System Pressure Checks", "SCBA Maintenance & Inspection", "Permit to Work (PTW) System",
+                    "Risk Assessment & Safety Audits", "ISO 9001 & ISO 14001 Compliance", "ISO 45001 & ISO 22000 Systems",
+                    "HACCP & GMP Implementation", "Supply Chain & FIFO Optimization", "Technical & Shift Documentation"
+                ]
+            },
+            cat3: {
+                ar: [
+                    "القيادة وتدريب فرق العمل", "حل المشكلات والتفكير النقدي", "التخطيط الاستراتيجي والتشغيلي",
+                    "إدارة الأزمات والطوارئ تحت الضغط", "التواصل الفعال والتنسيق بين الأقسام", "إدارة الوقت وتحديد الأولويات",
+                    "الابتكار والتطوير الهندسي", "التكيف السريع مع التقنيات والأنظمة"
+                ],
+                en: [
+                    "Team Leadership & Coaching", "Problem-Solving & Critical Thinking", "Strategic & Operational Planning",
+                    "Emergency & Stress Management", "Cross-Functional Coordination", "Time & Priority Management",
+                    "Engineering Innovation & Creativity", "Adaptability & Continuous Learning"
+                ]
+            }
+        };
+
+        // Render Certifications Grid
+        function renderCertifications() {
+            const grid = document.getElementById('certs-grid');
+            const filtered = currentCertFilter === 'all' 
+                ? certificationsData 
+                : certificationsData.filter(c => c.cat === currentCertFilter);
+
+            grid.innerHTML = filtered.map(item => {
+                const title = currentLang === 'ar' ? item.titleAr : item.titleEn;
+                const org = currentLang === 'ar' ? item.orgAr : item.orgEn;
+                
+                const colorMap = {
+                    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    rose: 'bg-rose-50 text-rose-700 border-rose-200',
+                    sky: 'bg-sky-50 text-sky-700 border-sky-200',
+                    amber: 'bg-amber-50 text-amber-700 border-amber-200'
+                };
+                const badgeClass = colorMap[item.color] || colorMap.sky;
+
+                return `
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-start gap-3.5 card-hover">
+                        <div class="w-10 h-10 rounded-xl ${badgeClass} border flex items-center justify-center shrink-0 text-base mt-0.5">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">${title}</h3>
+                            <p class="text-xs text-slate-500 font-medium">${org}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filter Certifications
+        function filterCerts(category) {
+            currentCertFilter = category;
+            document.querySelectorAll('.cert-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'cert-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer transition';
+                } else {
+                    btn.className = 'cert-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer transition';
+                }
+            });
+            renderCertifications();
+        }
+
+        // Render Skills Chips
+        function renderSkills() {
+            const renderChips = (list, bgClass, textClass, borderClass) => {
+                return list.map(skill => `
+                    <span class="px-3 py-1.5 rounded-xl text-xs font-semibold ${bgClass} ${textClass} border ${borderClass}">
+                        ${skill}
+                    </span>
+                `).join('');
+            };
+
+            document.getElementById('skills-cat-1').innerHTML = renderChips(skillsData.cat1[currentLang], 'bg-sky-50', 'text-sky-900', 'border-sky-200');
+            document.getElementById('skills-cat-2').innerHTML = renderChips(skillsData.cat2[currentLang], 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+            document.getElementById('skills-cat-3').innerHTML = renderChips(skillsData.cat3[currentLang], 'bg-amber-50', 'text-amber-950', 'border-amber-200');
+        }
+
+        // Toggle Arabic / English Language
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const htmlTag = document.documentElement;
+            htmlTag.lang = currentLang;
+            htmlTag.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+            document.getElementById('lang-label').textContent = currentLang === 'ar' ? 'English' : 'عربي';
+
+            // Update all static text nodes
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            renderCertifications();
+            renderSkills();
+            showToast(currentLang === 'ar' ? 'تم التبديل إلى اللغة العربية' : 'Switched to English');
+        }
+
+        // Handle Profile Photo Upload + Persist in localStorage
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                applyProfilePhoto(dataUrl);
+                try {
+                    localStorage.setItem('elhassan_profile_photo', dataUrl);
+                } catch (err) {
+                    console.warn('Storage quota exceeded, image shown for current session.');
+                }
+                showToast(currentLang === 'ar' ? 'تم تحديث صورتك الشخصية بنجاح!' : 'Profile photo updated successfully!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyProfilePhoto(dataUrl) {
+            const img = document.getElementById('profile-image');
+            const placeholder = document.getElementById('profile-placeholder');
+            const removeBtn = document.getElementById('remove-photo-btn');
+
+            img.src = dataUrl;
+            img.style.objectFit = 'cover';
+            img.style.objectPosition = 'center 20%';
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            removeBtn.classList.remove('hidden');
+        }
+
+        function restoreDefaultPhoto() {
+            localStorage.removeItem('elhassan_profile_photo');
+            const img = document.getElementById('profile-image');
+            const placeholder = document.getElementById('profile-placeholder');
+            const removeBtn = document.getElementById('remove-photo-btn');
+
+            img.src = '1000800008.jpg';
+            img.style.objectFit = 'cover';
+            img.style.objectPosition = 'center 20%';
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            removeBtn.classList.add('hidden');
+            showToast(currentLang === 'ar' ? 'تمت استعادة صورتك الرسمية' : 'Official photo restored');
+        }
+
+        // Interactive Domain Highlight Filter
+        function selectDomain(domain) {
+            const resetBtn = document.getElementById('reset-domain-btn');
+            document.querySelectorAll('.domain-pillar').forEach(card => {
+                card.classList.remove('ring-4', 'ring-slate-900/20', 'scale-[1.02]');
+            });
+
+            if (domain === 'all') {
+                resetBtn.classList.add('hidden');
+                filterCerts('all');
+                showToast(currentLang === 'ar' ? 'تم عرض الملف الشامل لجميع التخصصات' : 'Showing full profile across all domains');
+                return;
+            }
+
+            resetBtn.classList.remove('hidden');
+            const activeCard = document.getElementById('pillar-' + domain);
+            if (activeCard) {
+                activeCard.classList.add('ring-4', 'ring-slate-900/20', 'scale-[1.02]');
+            }
+
+            if (domain === 'safety') {
+                filterCerts('safety');
+            } else if (domain === 'quality') {
+                filterCerts('iso');
+            } else {
+                filterCerts('all');
+            }
+
+            const labels = {
+                control: currentLang === 'ar' ? 'تم تمييز مسار التحكم بالعمليات وتشغيل المحطات' : 'Highlighted Process Control & Plant Operations',
+                safety: currentLang === 'ar' ? 'تم تمييز مسار السلامة ومكافحة الحرائق' : 'Highlighted HSE & Fire Protection',
+                quality: currentLang === 'ar' ? 'تم تمييز مسار الجودة وسلامة الغذاء' : 'Highlighted Quality & Food Safety',
+                water: currentLang === 'ar' ? 'تم تمييز مسار معالجة المياه والصرف الصناعي' : 'Highlighted Water & Wastewater Treatment'
+            };
+            showToast(labels[domain] || '');
+        }
+
+        function removeProfilePhoto() {
+            localStorage.removeItem('elhassan_profile_photo');
+            const img = document.getElementById('profile-image');
+            const placeholder = document.getElementById('profile-placeholder');
+            const removeBtn = document.getElementById('remove-photo-btn');
+
+            img.src = '';
+            img.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            removeBtn.classList.add('hidden');
+            showToast(currentLang === 'ar' ? 'تمت إزالة الصورة' : 'Photo removed');
+        }
+
+        // Copy Contact Details to Clipboard
+        function copyProfileLink() {
+            const summary = currentLang === 'ar'
+                ? "م. الحسن محمد | مهندس كيميائي (ماجستير التحكم بالعمليات)\nالهاتف: +974-70098192\nالبريد: elhassanmohammed77@email.com\nLinkedIn: https://www.linkedin.com/in/elhassan-mohammed"
+                : "Elhassan Mohammed | Chemical Engineer (M.Sc. Process Control)\nPhone: +974-70098192\nEmail: elhassanmohammed77@email.com\nLinkedIn: https://www.linkedin.com/in/elhassan-mohammed";
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = summary;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(currentLang === 'ar' ? 'تم نسخ بيانات التواصل إلى الحافظة!' : 'Contact details copied to clipboard!');
+        }
+
+        // Custom Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Initialize on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCertifications();
+            renderSkills();
+
+            // Load saved photo if available
+            const savedPhoto = localStorage.getItem('elhassan_profile_photo');
+            if (savedPhoto) {
+                applyProfilePhoto(savedPhoto);
+            }
+        });
+    </script>
+</body>
+</html>
